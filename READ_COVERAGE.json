@@ -1,0 +1,56 @@
+{
+  "paper": {
+    "title": "Rethinking the Encoding of Integers for Scans on Skewed Data",
+    "version": "DOI 10.1145/3626751 (Proc. ACM Manag. Data 1(4), Article 257, Dec 2023), author-hosted PDF",
+    "url": "https://jigneshpatel.org/publ/ForwardEncoding.pdf",
+    "pdf_sha256": "4465f0219e436aa43a3d3e43d1d531bdc233a5b2768952ac2cb77b69d10e8437"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2.3 (Runtime Discovered) Early Stopping, with Fig. 2",
+    "3.1 Forward Encodings, with Fig. 3 and Table 2",
+    "3.2 Data Forward Encoding, Algorithm 1, Theorems 3.2 and 3.3",
+    "3.4 FE-enabled Early Stopping",
+    "3.6 Usage of FEs (limitations)",
+    "4 Evaluation setup",
+    "4.1 Datasets, with Table 3 and Fig. 4 caption",
+    "4.4 Fetch Performance (Taxi.Tip bit counts)",
+    "4.5 Compressibility, with Tables 4, 5 and 6",
+    "6 Conclusions and Future Work"
+  ],
+  "pages_total": 27,
+  "pages_read": 14,
+  "pages_skimmed": 13,
+  "pages_read_list": [1, 2, 6, 8, 9, 10, 13, 14, 15, 16, 17, 21, 22, 24],
+  "pages_skimmed_list": [3, 4, 5, 7, 11, 12, 18, 19, 20, 23, 25, 26, 27],
+  "figures_total": 16,
+  "figures_inspected": [
+    "Table 3 (page 16, rendered as an image and checked against the text extraction)",
+    "Table 2 (page 8, text extraction)",
+    "Table 4 (page 21 to 22, text extraction)",
+    "Table 5 (page 22, text extraction)",
+    "Table 6 (page 22, text extraction)",
+    "Fig. 2 caption and model text (page 6)",
+    "Fig. 3 caption (page 8)"
+  ],
+  "code": {
+    "repo": "none released by the authors",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Sections 4.2, 4.3, Figs. 5 to 10", "reason": "wall-clock scan and fetch timings on a 20-thread Xeon with the authors' unreleased C++ kernels; skimmed only, nothing claimed from them"},
+    {"path": "Section 3.3 EDFE details (pages 11 to 12)", "reason": "skimmed; EDFE algorithm must be read in full before it is implemented"},
+    {"path": "Section 4.6 and Section 5 Discussion", "reason": "encode and decode timing; skimmed"},
+    {"path": "References (pages 25 to 27)", "reason": "used only to find dataset sources [8], [27], [37] and zstd [24]"}
+  ],
+  "open_questions": [
+    "Which 2022 Taxi months were used, and was the data the yellow taxi Parquet files only? Reference [27] says Yellow Taxi Trip Records, 2022.",
+    "Was zstd applied to the whole 400 million element replicated column or to the unreplicated column? Replication may change ratios.",
+    "How were the bit-sliced BitWeaving/V and ByteSlice byte layouts serialised before zstd in Table 4?",
+    "Table 3 gives DFE 31 bits for a 27-bit INT column: this matches DFE with b = 31 (len(u) = 5, capacity 27 bits), so DFE width is chosen per column, not fixed at 32. To be confirmed against Section 3.6."
+  ]
+}

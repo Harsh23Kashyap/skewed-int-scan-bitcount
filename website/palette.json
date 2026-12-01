@@ -1,0 +1,18 @@
+{
+ "pairs": [
+  {"name": "light body text on paper", "fg": "#1f1c19", "bg": "#f7f5f0", "kind": "text"},
+  {"name": "light muted text on paper", "fg": "#5c554c", "bg": "#f7f5f0", "kind": "text"},
+  {"name": "light link and focus on paper", "fg": "#8a3a10", "bg": "#f7f5f0", "kind": "text"},
+  {"name": "light body text on raised", "fg": "#1f1c19", "bg": "#efebe3", "kind": "text"},
+  {"name": "light muted text on raised", "fg": "#5c554c", "bg": "#efebe3", "kind": "text"},
+  {"name": "light ink on read-bit fill", "fg": "#1f1c19", "bg": "#ffbb99", "kind": "text"},
+  {"name": "light cell outline on paper", "fg": "#6f675d", "bg": "#f7f5f0", "kind": "ui"},
+  {"name": "light control border on paper", "fg": "#6f675d", "bg": "#f7f5f0", "kind": "ui"},
+  {"name": "dark body text on night", "fg": "#efe9e1", "bg": "#191715", "kind": "text"},
+  {"name": "dark muted text on night", "fg": "#b6ada1", "bg": "#191715", "kind": "text"},
+  {"name": "dark link and focus on night", "fg": "#ffbb99", "bg": "#191715", "kind": "text"},
+  {"name": "dark body text on raised", "fg": "#efe9e1", "bg": "#24211e", "kind": "text"},
+  {"name": "dark ink on read-bit fill", "fg": "#1f1c19", "bg": "#ffbb99", "kind": "text"},
+  {"name": "dark cell outline on night", "fg": "#8f867a", "bg": "#191715", "kind": "ui"}
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/month-2022-02.json": "23bf53bae9bb051c8fcc0988955f53fc16dc181886107dea632c8fbed05361e2",
+  "results/eval/month-2022-03.json": "0488b70ec376a74117db4fab53440622c7054804bf171f42e38524d7ea30215e",
+  "results/eval/month-2022-04.json": "071ce94eff21565add7e5ec585e623720a41dd3bb7f69e9d854d98fe43cd4fb8",
+  "results/eval/month-2022-05.json": "02a42dbf0e9f939f160f3c208cbf04b6a6ae87e476572f5527993d589a7ea99d",
+  "results/eval/month-2022-06.json": "ccc123e409e25d558ec43d65883fbcee37f326eea77d63609347a8a47f8173f5",
+  "results/eval/progress.jsonl": "0cbd837d71031742fc3998e2a5b76590b6065e8b871309b0e0090973e9711750",
+  "results/eval/summary.json": "0faa8e6c97372edc0eecad0287c0ccfdcad42e46ea3a3f53adbb7d19ad5c2cd0",
+  "../../cache/datasets/nyc-tlc-yellow-2022/yellow_tripdata_2022-02.parquet": "9905ead83ac16ae4a2915cb44ab1edb9c53eb3ac5a77a71f2a2e3ba18d59efb4",
+  "../../cache/datasets/nyc-tlc-yellow-2022/yellow_tripdata_2022-03.parquet": "b8b63566178c65da758cc292338ebc308534eb57607085fc67b2c939ae6035e3",
+  "../../cache/datasets/nyc-tlc-yellow-2022/yellow_tripdata_2022-04.parquet": "8c4162f28244098bd40f150f5f639cc1f41673e0f0df47e6399d7d374c224049",
+  "../../cache/datasets/nyc-tlc-yellow-2022/yellow_tripdata_2022-05.parquet": "6946b56ee057b72dced2204e0c10f2be2e1b7358c5b2c2943f88d2310089c43c",
+  "../../cache/datasets/nyc-tlc-yellow-2022/yellow_tripdata_2022-06.parquet": "a08f27ea544a500a6e10637605e5906e246e2836435ba1c05a3a3521faf42389"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "2022-02 parquet sha256 matches progress.jsonl and receipt, exit 0",
+   "ok": true,
+   "detail": "9905ead83ac16ae4a2915cb44ab1edb9c53eb3ac5a77a71f2a2e3ba18d59efb4"
+  },
+  {
+   "name": "2022-03 parquet sha256 matches progress.jsonl and receipt, exit 0",
+   "ok": true,
+   "detail": "b8b63566178c65da758cc292338ebc308534eb57607085fc67b2c939ae6035e3"
+  },
+  {
+   "name": "2022-04 parquet sha256 matches progress.jsonl and receipt, exit 0",
+   "ok": true,
+   "detail": "8c4162f28244098bd40f150f5f639cc1f41673e0f0df47e6399d7d374c224049"
+  },
+  {
+   "name": "2022-05 parquet sha256 matches progress.jsonl and receipt, exit 0",
+   "ok": true,
+   "detail": "6946b56ee057b72dced2204e0c10f2be2e1b7358c5b2c2943f88d2310089c43c"
+  },
+  {
+   "name": "2022-06 parquet sha256 matches progress.jsonl and receipt, exit 0",
+   "ok": true,
+   "detail": "a08f27ea544a500a6e10637605e5906e246e2836435ba1c05a3a3521faf42389"
+  },
+  {
+   "name": "progress.jsonl has exactly the 5 cohort months",
+   "ok": true,
+   "detail": "['2022-02', '2022-03', '2022-04', '2022-05', '2022-06']"
+  },
+  {
+   "name": "identities: INT and DFE bounded by their caps, w_patch <= w_int <= w_dfe, exceptions about 1% or less",
+   "ok": true,
+   "detail": "hold"
+  },
+  {
+   "name": "DFE codes strictly increasing over the distinct Feb tip values (order preserving, injective)",
+   "ok": true,
+   "detail": "3081 distinct values"
+  },
+  {
+   "name": "cohort months exactly Feb to Jun 2022, January excluded",
+   "ok": true,
+   "detail": "['2022-02', '2022-03', '2022-04', '2022-05', '2022-06']"
+  },
+  {
+   "name": "2022-02 every count, width, constant and month statistic",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "2022-03 every count, width, constant and month statistic",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "2022-04 every count, width, constant and month statistic",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "2022-05 every count, width, constant and month statistic",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "2022-06 every count, width, constant and month statistic",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "summary s4 recomputed (geomean, t interval, verdict, mechanism)",
+   "ok": true,
+   "detail": "geomean_R 0.912934, verdict supported"
+  },
+  {
+   "name": "summary s8 recomputed (geomean, t interval, verdict, mechanism)",
+   "ok": true,
+   "detail": "geomean_R 0.961499, verdict inconclusive"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the Feb and Mar month records",
+   "rejected": true
+  },
+  {
+   "name": "score change: Apr Tip PATCH bits at s=4, q=0.5 raised by 0.1%",
+   "rejected": true
+  },
+  {
+   "name": "score change: summary s4 geomean_R raised by 0.001",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop June",
+   "rejected": true
+  },
+  {
+   "name": "membership change: May Fare row count minus one",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap PATCH and DFE in Mar Dist s=4, q=0.75",
+   "rejected": true
+  },
+  {
+   "name": "label flip: s8 verdict changed to supported",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.912933826547853,
+  "primary_ci95": [
+   0.9026027509713846,
+   0.9233831502932438
+  ],
+  "primary_verdict": "supported",
+  "per_month_R_s4": {
+   "2022-02": 0.9219163076947288,
+   "2022-03": 0.8992851705263816,
+   "2022-04": 0.9131510601633401,
+   "2022-05": 0.914707747995361,
+   "2022-06": 0.9157619213736611
+  },
+  "mechanism_rho_s4_ordinal_as_reported": [
+   -0.9084615384615384,
+   -0.936923076923077,
+   -0.8984615384615384,
+   -0.9138461538461538,
+   -0.9130769230769231
+  ],
+  "mechanism_rho_s4_tie_corrected": [
+   -0.9410534406485258,
+   -0.9581783300922939,
+   -0.928255621932755,
+   -0.9385468487000789,
+   -0.9314871565661041
+  ]
+ },
+ "method": "independent reimplementation from PROTOCOL.md and the paper's Algorithm 1 and Section 3.4; PATCH exception bits = exceptions x (INT width + 6) / rows; tolerance 1e-9 relative on floats, exact on integers",
+ "definition_notes": [
+  "First independent pass gave R = 0.991 (tie) because it used lt(0) = len(u) - 1 for Tolls, where c = 0 at q = 0.25 to 0.9. Four bits cannot tell 0 from 1 in DFE, so lt(0) = len(u) = 5 is the needed value; with it the producer's counts match. The primary result depends on this edge case.",
+  "PATCH exception bits match only when exceptions in the partial last segment are left out and the denominator is full-segment values.",
+  "Reported Spearman rho uses ordinal ranks with ties broken by cell order (no tie correction); tie-corrected rho is also listed, negative in 5 of 5 months at s = 4, so the mechanism call does not change.",
+  "t value 2.776 as written in PROTOCOL.md (exact 2.77645)."
+ ]
+}

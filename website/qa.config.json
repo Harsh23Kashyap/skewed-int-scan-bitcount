@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-081-case"],
+  "steps": [
+    {"name": "open the case inspector", "actions": [{"click": "#open-inspector"}], "expect": [{"visible": "#strip .strip-row"}, {"text": ["#ratio", "PATCH over DFE"]}]},
+    {"name": "choose the Fare column", "actions": [{"select": ["#sel-column", "Fare"]}], "expect": [{"text": ["#strip-caption", "Fare"]}]},
+    {"name": "choose 8-bit strata", "actions": [{"select": ["#sel-s", "8"]}], "expect": [{"text": ["#strip-caption", "8-bit strata"]}]},
+    {"name": "pin and compare", "actions": [{"click": "#pin"}, {"select": ["#sel-month", "2022-06"]}], "expect": [{"visible": "#compare"}, {"text": ["#compare-table", "June 2022"]}]},
+    {"name": "open methods", "actions": [{"click": "#d-methods summary"}], "expect": [{"visible": "#d-methods .body"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "#open-inspector"}, {"click": "#pin"}, {"select": ["#sel-column", "Tolls"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

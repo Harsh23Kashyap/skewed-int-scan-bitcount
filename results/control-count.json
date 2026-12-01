@@ -1,0 +1,14 @@
+{
+ "source": "results/eval/month-2022-0N.json",
+ "stratum": 4,
+ "cells": 125,
+ "dfe_below_int": 124,
+ "exceptions": [
+  {
+   "month": "2022-02",
+   "column": "Total",
+   "cell": "s4_q0.95",
+   "dfe_below_int": false
+  }
+ ]
+}

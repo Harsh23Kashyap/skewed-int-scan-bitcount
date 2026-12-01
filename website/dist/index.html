@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Patched INT against DFE: a bit-count study of skewed integer scans</title>
+  <meta name="description" content="An independent bit-count study of the DFE integer encoding from Prammer and Patel, with a patched INT layout added and a case inspector on NYC taxi columns.">
+  <script type="module" crossorigin src="/skewed-int-scan-bitcount/assets/main-DSSG8G6u.js"></script>
+  <link rel="stylesheet" crossorigin href="/skewed-int-scan-bitcount/assets/main-gLHu5Jpj.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of a database systems paper</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="q-title">
+        <h1 id="q-title">How many bits does a scan read on skewed integer columns?</h1>
+        <p class="question">Prammer and Patel ask whether storing integers by their distance from the column's frequent values (DFE) lets a bit-sliced scan for <code>value &gt; constant</code> stop earlier than plain fixed-width INT. Their paper reports that it does on skewed real columns. We counted bits on NYC taxi data and added one more layout to the comparison.</p>
+
+        <h2 class="h-small">The paper's comparison, DFE against INT, on our taxi months</h2>
+        <p data-claim="C4"></p>
+
+        <h2 class="h-small">Our addition, patched INT against DFE, 4-bit strata</h2>
+        <p class="result-text" data-claim="C1"></p>
+        <p class="note" data-claim="C8"></p>
+
+        <h2 class="h-small">One saved case: Tip column, March 2022, 4-bit strata</h2>
+        <p id="saved-example"></p>
+        <div id="mini-strip" class="mini" aria-hidden="true"></div>
+        <p><button id="open-inspector" type="button" class="primary">Open this case in the inspector</button></p>
+      </section>
+
+      <details id="d-paper">
+        <summary>The paper: what it set out to do and how</summary>
+        <div class="body">
+          <p>The paper is "Rethinking the Encoding of Integers for Scans on Skewed Data" by Prammer and Patel (SIGMOD, DOI <a href="https://doi.org/10.1145/3626751">10.1145/3626751</a>).</p>
+          <p>Columns such as taxi fares or tips hold many small values and a few very large ones. A fixed-width INT layout must give every value enough bits for the largest one. In a bit-sliced layout the scan reads the top bit of every value first, then the next bit, and can stop for a group of values once each one is known to be above or below the constant. DFE changes the code so that frequent values get short codes and the scan can settle a group sooner.</p>
+          <p>The paper measures scan speed on real hardware. We did not time anything; we count the bits a scan model reads per value.</p>
+        </div>
+      </details>
+
+      <details id="d-repro">
+        <summary>What we reproduced from the paper and how close we came</summary>
+        <div class="body">
+          <p>The authors did not release code, so DFE and INT were written again from the paper's text. Before the study we rebuilt the INT and DFE widths from each column's maximum and compared them with the paper's width table; every INT row and every DFE row matched.</p>
+          <p>One check came out short. The tip column's top-percentile value on our January month was below the paper's figure, a little outside our tolerance, and the DFE width we compute for it is one bit narrower than the paper's. The width rule as written in the paper gives our value; the reason for the paper's extra bit is unresolved. The results below do not use this width.</p>
+          <p data-claim="C4"></p>
+        </div>
+      </details>
+
+      <details id="d-study">
+        <summary>Our study: a patched INT layout against DFE</summary>
+        <div class="body">
+          <p>A patched layout keeps INT's plain code but sizes the in-band width for most values and stores the rare large values as exceptions. We set the width at each month's p99 value and charged each exception its full INT width plus a small header.</p>
+          <h3>At 4-bit strata, February to June 2022</h3>
+          <p data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <p data-claim="C3"></p>
+          <h3>At 8-bit strata, February to June 2022</h3>
+          <p data-claim="C5"></p>
+          <h3>An edge case the 4-bit result depends on</h3>
+          <p data-claim="C6"></p>
+        </div>
+      </details>
+
+      <details id="d-app" class="app-details" open>
+        <summary>Case inspector: pick a taxi column and constant, compare layouts, export</summary>
+        <div class="body">
+          <p>Each case is one month, one column, one constant (a quantile of that column) and one stratum width. The strip shows each layout's stored width as outlined cells and the bits a scan reads per value as shaded cells. Values come from the validated month files.</p>
+          <form id="picker" class="picker">
+            <label>Month <select id="sel-month"></select></label>
+            <label>Column <select id="sel-column"></select></label>
+            <label>Constant <select id="sel-q"></select></label>
+            <label>Stratum width <select id="sel-s"></select></label>
+          </form>
+          <div class="controls">
+            <button id="play" type="button">Step through constants</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" class="muted">paused</span>
+          </div>
+          <figure class="strip-figure">
+            <figcaption id="strip-caption"></figcaption>
+            <div id="strip" class="strip"></div>
+            <div id="pinned-strip" class="strip pinned" hidden></div>
+          </figure>
+          <p id="ratio" class="ratio" aria-live="polite"></p>
+          <h3>Evidence for this case</h3>
+          <dl id="evidence" class="pair-list"></dl>
+          <div class="controls">
+            <button id="pin" type="button">Pin this case for comparison</button>
+            <button id="export" type="button" class="primary">Export case as JSON</button>
+          </div>
+          <div id="compare" hidden>
+            <h3>Pinned case against current case</h3>
+            <div class="scroll-region" tabindex="0" role="region" aria-label="Comparison table">
+              <table id="compare-table"></table>
+            </div>
+          </div>
+          <p class="muted">The export carries the package version, the data hash and the claim ids. <code>website/tools/check_export.py</code> accepts it only if every value matches the bundled data.</p>
+        </div>
+      </details>
+
+      <details id="d-methods">
+        <summary>Methods and limits</summary>
+        <div class="body">
+          <p>Scan model: values in fixed segments, read top bit first in strata of the chosen width; a segment stops once every value in it is settled against the constant. Bits per value is the total bits read divided by the row count. The ratio is PATCH bits over DFE bits; below one means the patched layout reads less.</p>
+          <p>Limits: one dataset (NYC Yellow Taxi 2022, February to June), five columns, DFE only (EDFE was not built), and a flat exception charge that is likely cheaper than real exception handling. The protocol, code and lockfile were sealed before the run.</p>
+          <p data-claim="C8"></p>
+        </div>
+      </details>
+
+      <details id="d-evidence">
+        <summary>Evidence and checks</summary>
+        <div class="body">
+          <p data-claim="C7"></p>
+          <p>Every headline sentence on this page is a claim from claims.json with its evidence file; the labels are shown below.</p>
+          <ul id="claim-list" class="claim-list"></ul>
+        </div>
+      </details>
+
+      <details id="d-sources">
+        <summary>Sources and licenses</summary>
+        <div class="body">
+          <ul>
+            <li>Paper: Prammer and Patel, "Rethinking the Encoding of Integers for Scans on Skewed Data", SIGMOD, <a href="https://doi.org/10.1145/3626751">doi.org/10.1145/3626751</a>.</li>
+            <li>Data: NYC Taxi and Limousine Commission trip records, Yellow Taxi 2022, <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">nyc.gov TLC trip record data</a>.</li>
+            <li>Design review list: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Rethinking the Encoding of Integers for Scans on Skewed Data" (Prammer and Patel); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/skewed-int-scan-bitcount">Source and supplied research evidence</a></p></body>
+</html>

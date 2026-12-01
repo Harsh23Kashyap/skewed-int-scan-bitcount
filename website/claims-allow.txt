@@ -1,0 +1,6 @@
+# Structural numbers that are not results: the paper's DOI and the 404 page
+10.1145
+3626751
+404
+# License version in the sources list (CC BY 4.0)
+4.0

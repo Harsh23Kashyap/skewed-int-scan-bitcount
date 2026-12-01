@@ -1,0 +1,22 @@
+{
+ "R1_int_match": 7,
+ "R1_dfe_match": 7,
+ "R2": {
+  "p99_cents": 1262,
+  "int_bits": 11,
+  "dfe_bits": 14
+ },
+ "R4_dfe_lt_int_at_median_s4": 5,
+ "power": {
+  "block_log_R": [
+   0.020889139291137372,
+   0.009521160951791424,
+   -0.04662208909375662,
+   -0.054443863180429944
+  ],
+  "block_R_geomean": 0.9824911793814602,
+  "sd_log_R": 0.03836972237185403,
+  "half_width_floor_log": 0.04879016416943205,
+  "months_needed": 5
+ }
+}
